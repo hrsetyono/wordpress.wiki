@@ -1,0 +1,51 @@
+This is [PixelStudio.id](https://pixelstudio.id) HTML coding standard for WordPress project.
+
+If you are looking for the **PHP standard**, [click here](https://github.com/hrsetyono/wordpress/wiki/PHP-Coding-Standard)
+
+## 1. Use short tag (`<?=`) instead of echo
+
+```php
+// instead of this
+<?php echo $args['title']; ?>
+
+// write this
+<?= $args['title'] ?>
+```
+
+## 2. Semicolon usage in Template
+
+No need for semicolon in short tags because it's always a one liner:
+
+```php
+<p>
+  <?= $args['description'] ?>
+</p>
+```
+
+Use semicolon for everything else. It's technically optional, but it will develop a good habit when you write PHP outside template.
+
+```php
+<?php if ($is_true): ?>
+  <h1>
+    <?php do_something(); ?>
+  </h1>
+<?php endif; ?>
+```
+
+## 3. Split multiple HTML attributes into several lines
+
+If a HTML has more than 3 attributes, split each like this:
+
+```php
+<a
+  class="post-thumbnail"
+  href="<?= $link['href']; ?>"
+  target="<?= $link['target']; ?>"
+>
+  <img
+    src="<?= $image['src']; ?>"
+    alt="<?= $image['alt']; ?>"
+    loading="lazy"
+  >
+</a>
+```
