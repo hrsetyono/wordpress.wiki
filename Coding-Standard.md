@@ -12,7 +12,7 @@ if ( $is_true ) {
 
 We prefer Airbnb JavaScript standard where they don't put empty space in between like this:
 
-```
+```php
 if ($is_true) {
   do_something(10);
 }
