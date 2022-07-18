@@ -34,9 +34,15 @@ Use semicolon for everything else. It's technically optional, but it will develo
 
 ## 3. Split multiple HTML attributes into several lines
 
-If a HTML has more than 3 attributes, split each like this:
+Generally, if a tag has more than 3 attributes, split each into their own line.
 
 ```php
+// Wrong
+<a class="post-thumbnail" href="<?= $link['href'] ?>" target="<?= $link['target'] ?>">
+  <img src="<?= $image['src'] ?>" alt="<?= $image['alt'] ?>" loading="lazy">
+</a>
+
+// Correct
 <a
   class="post-thumbnail"
   href="<?= $link['href'] ?>"
@@ -53,6 +59,12 @@ If a HTML has more than 3 attributes, split each like this:
 ## 4. Always use the `endif` / `endforeach` style for control block
 
 ```php
+// Wrong
+<?php if ($is_true) { ?>
+  ...
+<?php } ?>
+
+// Correct
 <?php if ($is_true): ?>
   ...
 <?php endif; ?>
@@ -60,4 +72,16 @@ If a HTML has more than 3 attributes, split each like this:
 <?php foreach ($items as $item): ?>
   ...
 <?php endforeach; ?>
+```
+
+## 5. Do not inline an echo with HTML tag
+
+```
+// Wrong
+<h1><?php the_title(); ?></h1>
+
+// Correct
+<h1>
+  <?php the_title(); ?>
+</h1>
 ```
