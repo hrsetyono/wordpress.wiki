@@ -94,7 +94,90 @@ If only 2 attributes, but already long enough, split them too.
 </p>
 ```
 
-## 6. Avoid messy HTML attribute
+## 6. Avoid complex computation in Template
+
+This is a concept from Handlebars JS. A template should only contains HTML tags, printing variables, conditional, and loop.
+
+Any computation should be done inside the Controller (`/page.php`, `/index.php`, etc).
+
+❌ Here's a wrong example:
+
+```php
+// views/products.php
+
+<h2>Discounted Products</h2>
+<ul class="products">
+  <?php foreach ($args['products'] as $p): ?>
+    <?php
+      $price = (int) get_post_meta($p->ID, 'price', true);
+      $discount_percent = (int) get_post_meta($p->ID, 'discount', true);
+      $discounted_price = $price - ($price * $discount_percent / 100);
+    ?>
+    <li>
+      <h3>
+        <?= $p->post_title ?>
+      </h3>
+      <del class="original-price">
+        <?= $price ?>
+      </del>
+      <span class="discount-price">
+        <?= $discounted_price ?>
+      </span>
+    </li>
+  <?php endforeach; ?>
+</ul>
+```
+
+Noticed the computational block after foreach? That is not ideal because we're mixing Controller and View.
+
+✅ Below is the better way:
+
+```php
+// archive-product.php
+
+global $wp_query;
+
+$args = [
+  'products' => $wp_query->get_posts(),
+];
+
+$args['products'] = array_map(function($p) {
+  $p->price = (int) get_post_meta($p->ID, 'price', true);
+  $discount_percent = (int) get_post_meta($p->ID, 'discount', true);
+  
+  $p->discounted_price = $price - ($price * $discount_percent / 100);
+  return $p;
+}, $args['products']);
+
+get_header();
+get_template_part('views/products', '', $args);
+get_footer();
+```
+
+✅ Now we simply echo the price:
+
+```php
+// views/products.php
+
+<h2>Discounted Products</h2>
+<ul class="products">
+  <?php foreach ($args['products'] as $p): ?>
+    <li>
+      <h3>
+        <?= $p->post_title ?>
+      </h3>
+      <del class="original-price">
+        <?= $p->price ?>
+      </del>
+      <span class="discount-price">
+        <?= $p->discounted_price ?>
+      </span>
+    </li>
+  <?php endforeach; ?>
+</ul>
+```
+
+## 7. Avoid messy HTML attribute
 
 ```php
 // ❌ Wrong
@@ -104,8 +187,10 @@ If only 2 attributes, but already long enough, split them too.
 
 // ✅ Correct
 <?php $extra_classes = $args['bg_color'] ? 'has-background' : ''; ?>
+
 <h1 class="post-title <?= $extra_classes ?>">
   <?php the_title(); ?>
 </h1>
-
 ```
+
+Depending on the complexity, you could move the `$extra_classes` logic to Controller.
