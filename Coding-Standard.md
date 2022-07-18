@@ -108,8 +108,9 @@ get_footer();
 No need for semicolon in short tags because it's always a one liner:
 
 ```php
-// no semicolon needed be
-<?= $args['title'] ?>
+<p>
+  <?= $args['description'] ?>
+</p>
 ```
 
 Use semicolon for everything else. It's technically optional, but it will develop a good habit when you write PHP outside template.
