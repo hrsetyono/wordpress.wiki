@@ -39,12 +39,12 @@ Generally, if a tag has more than 3 attributes, split each into their own line.
 If only 2 attributes, but already long enough, split them too.
 
 ```php
-// Wrong
+// ❌ Wrong
 <a class="post-thumbnail" href="<?= $link['href'] ?>" target="<?= $link['target'] ?>">
   <img src="<?= $image['src'] ?>" alt="<?= $image['alt'] ?>" loading="lazy">
 </a>
 
-// Correct
+// ✅ Correct
 <a
   class="post-thumbnail"
   href="<?= $link['href'] ?>"
@@ -61,12 +61,12 @@ If only 2 attributes, but already long enough, split them too.
 ## 4. Always use the `endif` / `endforeach` style for control block
 
 ```php
-// Wrong
+// ❌ Wrong
 <?php if ($is_true) { ?>
   ...
 <?php } ?>
 
-// Correct
+// ✅ Correct
 <?php if ($is_true): ?>
   ...
 <?php endif; ?>
@@ -79,10 +79,10 @@ If only 2 attributes, but already long enough, split them too.
 ## 5. Do not inline an echo with HTML tag
 
 ```
-// Wrong
+// ❌ Wrong
 <h1><?php the_title(); ?></h1>
 
-// Correct
+// ✅ Correct
 <h1>
   <?php the_title(); ?>
 </h1>
