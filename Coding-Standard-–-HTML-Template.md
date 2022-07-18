@@ -216,7 +216,8 @@ if ($args['title_size']) {
 ```
 
 ```php
-// Views
+// view
+
 <h1
   class="post-title <?= $args['extra_classes'] ?>"
   style="<?= $args['style'] ?>"
