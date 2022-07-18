@@ -81,9 +81,13 @@ If only 2 attributes, but already long enough, split them too.
 ```php
 // ❌ Wrong
 <h1><?php the_title(); ?></h1>
+<p><?= $args['description'] ?></p>
 
 // ✅ Correct
 <h1>
   <?php the_title(); ?>
 </h1>
+<p>
+  <?= $args['description'] ?>
+</p>
 ```
