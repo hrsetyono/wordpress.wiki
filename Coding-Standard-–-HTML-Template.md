@@ -1,6 +1,6 @@
 This is [PixelStudio.id](https://pixelstudio.id) HTML coding standard for WordPress project.
 
-If you are looking for the **PHP standard**, [click here](https://github.com/hrsetyono/wordpress/wiki/Coding-Standard---PHP)
+If you are looking for the **PHP standard**, [click here](https://github.com/hrsetyono/wordpress/wiki/Coding-Standard-–-PHP)
 
 ## 1. Use short tag (`<?=`) instead of echo
 
