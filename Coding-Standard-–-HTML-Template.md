@@ -179,18 +179,48 @@ get_footer();
 
 ## 7. Avoid messy HTML attribute
 
+In no.6, we mentioned that conditional is one of the allowed elements in Views.
+
+❌ But that doesn't mean we should let a messy code like this to pass through:
+
 ```php
-// ❌ Wrong
-<h1 class="post-title <?php if ($args['bg_color']): ?> has-background <?php endif; ?>">
-  <?php the_title(); ?>
-</h1>
-
-// ✅ Correct
-<?php $extra_classes = $args['bg_color'] ? 'has-background' : ''; ?>
-
-<h1 class="post-title <?= $extra_classes ?>">
+<h1
+  class="post-title <?php if ($args['bg_color']): ?> has-background <?php endif; ?> size-<?= $args['title_size']; ?>"
+  <?php if ($args['bg_color']): ?>
+    style="background-color: <?= $args['bg_color'] ?>;"
+  <?php endif; ?>
+>
   <?php the_title(); ?>
 </h1>
 ```
 
-Depending on the complexity, you could move the `$extra_classes` logic to Controller.
+✅ The best way is to split it into Controller like we did in no.6
+
+```php
+// controller
+...
+
+$args['extra_classes'] = '';
+$args['style'] = '';
+
+if ($args['bg_color']) {
+  $args['extra_classes'] .= ' has-background ';
+  $args['style'] .= " background-color: {$args['bg_color']}; ";
+}
+
+if ($args['title_size']) {
+  $args['extra_classes'] = "size-{$args['title_size']}";
+}
+
+...
+```
+
+```php
+// Views
+<h1
+  class="post-title <?= $args['extra_classes'] ?>"
+  style="<?= $args['style'] ?>"
+>
+  <?php the_title(); ?>
+</h1>
+```
