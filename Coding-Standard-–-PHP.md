@@ -20,7 +20,21 @@ if ($is_true) {
 }
 ```
 
-## 2. Append all custom functions with the same name
+## 2. Use string interpolation instead of concatenating with dot
+
+```php
+$name = 'John';
+
+// ❌ Wrong
+$message = 'Hello, my name is ' . $name;
+
+// ✅ Correct
+$message = "Hello, my name is {$name}";
+```
+
+As additional note, always enclose the variable with curly braces. It works without curly braces, but easier to read with one.
+
+## 3. Append all custom functions with the same name
 
 If it's a custom theme, use `my_`. Besides that, it should be a unique name and the same across your theme or plugin.
 
@@ -32,7 +46,7 @@ function my_enqueue_scripts() {
 }
 ```
 
-## 3. Group all hooks first before defining the functions
+## 4. Group all hooks first before defining the functions
 
 When you open a PHP file, sometimes you wonder what the file does.
 
@@ -56,7 +70,7 @@ function my_enqueue_editor_scripts() {
 }
 ```
 
-## 4. Split template code with `get_template_part()`
+## 5. Split template code with `get_template_part()`
 
 Since WP 5.8, we can pass in arguments to `get_template_part()`. This is a game changer because it makes splitting Controller and View code easier.
 
