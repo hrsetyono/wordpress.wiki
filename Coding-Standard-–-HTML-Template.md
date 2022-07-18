@@ -5,10 +5,10 @@ If you are looking for the **PHP standard**, [click here](https://github.com/hrs
 ## 1. Use short tag (`<?=`) instead of echo
 
 ```php
-// instead of this
+// ❌ Wrong
 <?php echo $args['title']; ?>
 
-// write this
+// ✅ Correct
 <?= $args['title'] ?>
 ```
 
@@ -35,6 +35,8 @@ Use semicolon for everything else. It's technically optional, but it will develo
 ## 3. Split multiple HTML attributes into several lines
 
 Generally, if a tag has more than 3 attributes, split each into their own line.
+
+If only 2 attributes, but already long enough, split them too.
 
 ```php
 // Wrong
