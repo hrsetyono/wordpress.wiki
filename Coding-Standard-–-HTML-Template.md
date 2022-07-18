@@ -1,4 +1,4 @@
-This is [PixelStudio.id](https://pixelstudio.id) HTML coding standard for WordPress project.
+This is [PixelStudio.id](https://pixelstudio.id) HTML coding standard for WordPress project. Remember that this is heavily opinionated and quite different from other standard.
 
 If you are looking for the **PHP standard**, [click here](https://github.com/hrsetyono/wordpress/wiki/Coding-Standard-–-PHP)
 
