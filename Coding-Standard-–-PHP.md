@@ -7,24 +7,24 @@ If you are looking for the **HTML Template standard**, [click here](https://gith
 Having empty space between parentheses is a common standard in PHP. But we feel it's perfectly readable without and looks more compact.
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 if ( $is_true ) {
   do_something( 10 );
 }
 
-// ✅ Correct
+// ✅ Better
 if ($is_true) {
   do_something(10);
 }
 ```
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 function do_something( $param1, $param2 ) {
   // ...
 }
 
-// ✅ Correct
+// ✅ Better
 function do_something($param1, $param2) {
   // ...
 }
@@ -35,10 +35,10 @@ function do_something($param1, $param2) {
 ```php
 $name = 'John';
 
-// ❌ Wrong
+// ❌ Worse
 $message = 'Hello, my name is ' . $name;
 
-// ✅ Correct
+// ✅ Better
 $message = "Hello, my name is {$name}";
 ```
 
@@ -61,7 +61,7 @@ function my_enqueue_scripts() {
 Check out the code below. You won't have any idea what this file does until you scroll all the way down:
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 
 add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
 
@@ -91,7 +91,7 @@ function my_enqueue_editor_scripts() {
 By grouping them like below, you can quickly have a general idea of what this file does:
 
 ```php
-// ✅ Correct
+// ✅ Better
 
 add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
 add_action('admin_enqueue_scripts', 'my_enqueue_admin_scripts', 100);
