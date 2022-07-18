@@ -7,32 +7,49 @@ If you are looking for the **PHP standard**, [click here](https://github.com/hrs
 PHP 5.4+ has this feature always enabled. Unless you are trying to support PHP 5.3 or below, just go with the short tag.
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 <?php echo $args['title']; ?>
 
-// ✅ Correct
+// ✅ Better
 <?= $args['title'] ?>
 ```
 
-## 2. Semicolon usage in Template
+## 2. Always end your code with semicolon (short tag is optional)
 
-No need for semicolon in short tags because it's always a one liner:
+The closing PHP tag (`?>`) acts the same as semicolon. So technically, a one-liner code doesn't need semicolon.
 
-```php
-<p>
-  <?= $args['description'] ?>
-</p>
-```
-
-Use semicolon for everything else. It's technically optional, but it will develop a good habit when you write PHP outside template.
+But we prefer using it because it will develop a good habit when you write PHP outside of template.
 
 ```php
+// ❌ Worse
+<?php if ($is_true): ?>
+  <h1>
+    <?php do_something() ?>
+  </h1>
+<?php endif ?>
+
+// ✅ Better
 <?php if ($is_true): ?>
   <h1>
     <?php do_something(); ?>
   </h1>
 <?php endif; ?>
 ```
+
+A special case is for short tags. Short tags are always a one-liner and we don't use it outside of template. So we lean more on not adding semicolon:
+
+```php
+// ✅ Fine
+<p>
+  <?= $args['description']; ?>
+</p>
+
+// ✅ Better
+<p>
+  <?= $args['description'] ?>
+</p>
+```
+
 
 ## 3. Split multiple HTML attributes into several lines
 
@@ -41,12 +58,12 @@ Generally, if a tag has more than 3 attributes, split each into their own line.
 If only 2 attributes, but already long enough, split them too.
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 <a class="post-thumbnail" href="<?= $link['href'] ?>" target="<?= $link['target'] ?>">
   <img src="<?= $image['src'] ?>" alt="<?= $image['alt'] ?>" loading="lazy">
 </a>
 
-// ✅ Correct
+// ✅ Better
 <a
   class="post-thumbnail"
   href="<?= $link['href'] ?>"
@@ -63,12 +80,12 @@ If only 2 attributes, but already long enough, split them too.
 ## 4. Always use the `endif` / `endforeach` style for control block
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 <?php if ($is_true) { ?>
   ...
 <?php } ?>
 
-// ✅ Correct
+// ✅ Better
 <?php if ($is_true): ?>
   ...
 <?php endif; ?>
@@ -81,11 +98,11 @@ If only 2 attributes, but already long enough, split them too.
 ## 5. Do not inline PHP block with HTML tag
 
 ```php
-// ❌ Wrong
+// ❌ Worse
 <h1><?php the_title(); ?></h1>
 <p><?= $args['description'] ?></p>
 
-// ✅ Correct
+// ✅ Better
 <h1>
   <?php the_title(); ?>
 </h1>
@@ -100,7 +117,7 @@ This is a concept from Handlebars JS. A template should only contains HTML tags,
 
 Any computation should be done inside the Controller (`/page.php`, `/index.php`, etc).
 
-❌ Here's a wrong example:
+❌ Here's a worse example:
 
 ```php
 // views/products.php
