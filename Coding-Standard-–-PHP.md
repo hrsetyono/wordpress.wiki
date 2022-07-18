@@ -60,7 +60,7 @@ function my_enqueue_scripts() {
 
 Check out the code below. You won't have any idea what this file does until you scroll all the way down:
 
-```
+```php
 // ❌ Wrong
 
 add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
