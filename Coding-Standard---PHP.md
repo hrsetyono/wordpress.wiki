@@ -1,6 +1,6 @@
 This is [PixelStudio.id](https://pixelstudio.id) PHP coding standard for WordPress project.
 
-If you are looking for the **HTML Template standard**, [click here](https://github.com/hrsetyono/wordpress/wiki/HTML-Template-Coding-Standard)
+If you are looking for the **HTML Template standard**, [click here](https://github.com/hrsetyono/wordpress/wiki/Coding-Standard---HTML-Template)
 
 ## 1. No empty space between parentheses
 
