@@ -76,9 +76,9 @@ If only 2 attributes, but already long enough, split them too.
 <?php endforeach; ?>
 ```
 
-## 5. Do not inline an echo with HTML tag
+## 5. Do not inline PHP block with HTML tag
 
-```
+```php
 // ❌ Wrong
 <h1><?php the_title(); ?></h1>
 
