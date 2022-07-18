@@ -121,3 +121,21 @@ Use semicolon for everything else. It's technically optional, but it will develo
   </h1>
 <?php endif; ?>
 ```
+
+## 3. Split multiple HTML attributes into several lines
+
+If a HTML has more than 3 attributes, split each like this:
+
+```php
+<a
+  class="post-thumbnail"
+  href="<?= $link['href']; ?>"
+  target="<?= $link['target']; ?>"
+>
+  <img
+    src="<?= $image['src']; ?>"
+    alt="<?= $image['alt']; ?>"
+    loading="lazy"
+  >
+</a>
+```
