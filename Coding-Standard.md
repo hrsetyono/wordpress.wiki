@@ -25,7 +25,9 @@ if ($is_true) {
 }
 ```
 
-## 2. Append all custom functions in Theme with `my_`
+## 2. Append all custom functions with the same name
+
+If it's a custom theme, use `my_`. Besides that, it should be a unique name and the same across your theme or plugin.
 
 ```php
 add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
