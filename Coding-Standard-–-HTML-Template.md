@@ -4,6 +4,8 @@ If you are looking for the **PHP standard**, [click here](https://github.com/hrs
 
 ## 1. Use short tag (`<?=`) instead of echo
 
+PHP 5.4+ has this feature always enabled. Unless you are trying to support PHP 5.3 or below, just go with the short tag.
+
 ```php
 // ❌ Wrong
 <?php echo $args['title']; ?>
