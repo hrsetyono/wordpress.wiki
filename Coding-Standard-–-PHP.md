@@ -4,19 +4,29 @@ If you are looking for the **HTML Template standard**, [click here](https://gith
 
 ## 1. No empty space between parentheses
 
-Having empty space like this is a common standard in PHP:
+Having empty space between parentheses is a common standard in PHP. But we feel it's perfectly readable without and looks more compact.
 
 ```php
+// ❌ Wrong
 if ( $is_true ) {
   do_something( 10 );
 }
-```
 
-We prefer Airbnb JavaScript standard where they don't put empty space in between like this:
-
-```php
+// ✅ Correct
 if ($is_true) {
   do_something(10);
+}
+```
+
+```php
+// ❌ Wrong
+function do_something( $param1, $param2 ) {
+  // ...
+}
+
+// ✅ Correct
+function do_something($param1, $param2) {
+  // ...
 }
 ```
 
@@ -48,11 +58,41 @@ function my_enqueue_scripts() {
 
 ## 4. Group all hooks first before defining the functions
 
-When you open a PHP file, sometimes you wonder what the file does.
+Check out the code below. You won't have any idea what this file does until you scroll all the way down:
 
-By grouping them like below, you can easily scan what this file is trying to do:
+```
+// ❌ Wrong
+
+add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
+
+function my_enqueue_scripts() {
+  // ...
+  // ...
+  // ...
+}
+
+add_action('admin_enqueue_scripts', 'my_enqueue_admin_scripts', 100);
+
+function my_enqueue_admin_scripts() {
+  // ...
+  // ...
+  // ...
+}
+
+add_action('enqueue_block_editor_assets', 'my_enqueue_editor_scripts', 100);
+
+function my_enqueue_editor_scripts() {
+  // ...
+  // ...
+  // ...
+}
+```
+
+By grouping them like below, you can quickly have a general idea of what this file does:
 
 ```php
+// ✅ Correct
+
 add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
 add_action('admin_enqueue_scripts', 'my_enqueue_admin_scripts', 100);
 add_action('enqueue_block_editor_assets', 'my_enqueue_editor_scripts', 100);
