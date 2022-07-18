@@ -39,12 +39,12 @@ If a HTML has more than 3 attributes, split each like this:
 ```php
 <a
   class="post-thumbnail"
-  href="<?= $link['href']; ?>"
-  target="<?= $link['target']; ?>"
+  href="<?= $link['href'] ?>"
+  target="<?= $link['target'] ?>"
 >
   <img
-    src="<?= $image['src']; ?>"
-    alt="<?= $image['alt']; ?>"
+    src="<?= $image['src'] ?>"
+    alt="<?= $image['alt'] ?>"
     loading="lazy"
   >
 </a>
