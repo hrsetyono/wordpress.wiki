@@ -49,3 +49,15 @@ If a HTML has more than 3 attributes, split each like this:
   >
 </a>
 ```
+
+## 4. Always use the `endif` / `endforeach` style for control block
+
+```php
+<?php if ($is_true): ?>
+  ...
+<?php endif; ?>
+
+<?php foreach ($items as $item): ?>
+  ...
+<?php endforeach; ?>
+```
