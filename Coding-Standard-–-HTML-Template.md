@@ -93,3 +93,19 @@ If only 2 attributes, but already long enough, split them too.
   <?= $args['description'] ?>
 </p>
 ```
+
+## 6. Avoid messy HTML attribute
+
+```php
+// ❌ Wrong
+<h1 class="post-title <?php if ($args['bg_color']): ?> has-background <?php endif; ?>">
+  <?php the_title(); ?>
+</h1>
+
+// ✅ Correct
+<?php $extra_classes = $args['bg_color'] ? 'has-background' : ''; ?>
+<h1 class="post-title <?= $extra_classes ?>">
+  <?php the_title(); ?>
+</h1>
+
+```
