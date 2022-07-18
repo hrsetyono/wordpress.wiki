@@ -76,3 +76,37 @@ get_footer();
   <?php the_content(); ?>
 </main>
 ```
+
+## 5. Append all custom functions in Theme with `my_`
+
+```php
+add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
+
+function my_enqueue_scripts() {
+  // ...
+}
+```
+
+## 6. Group all hooks first before defining the functions
+
+When you open a PHP file, sometimes you wonder what the file does.
+
+By grouping them like below, you can easily scan what this file is trying to do:
+
+```php
+add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
+add_action('admin_enqueue_scripts', 'my_enqueue_admin_scripts', 100);
+add_action('enqueue_block_editor_assets', 'my_enqueue_editor_scripts', 100);
+
+function my_enqueue_scripts() {
+  // ...
+}
+
+function my_enqueue_admin_scripts() {
+  // ...
+}
+
+function my_enqueue_editor_scripts() {
+  // ...
+}
+```
