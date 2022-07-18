@@ -1,0 +1,1 @@
+This wiki contains information and resources about WordPress
