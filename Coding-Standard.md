@@ -1,5 +1,12 @@
 This is [PixelStudio.id](https://pixelstudio.id) coding standard for WordPress project.
 
+TABLE OF CONTENTS
+
+- PHP Standard
+- Template Standard
+
+# PHP Standard
+
 ## 1. No empty space between parentheses
 
 Having empty space like this is a common standard in PHP:
@@ -18,33 +25,38 @@ if ($is_true) {
 }
 ```
 
-## 2. Use short tag (`<?=`) instead of echo
+## 2. Append all custom functions in Theme with `my_`
 
 ```php
-// instead of this
-<?php echo $args['title']; ?>
+add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
 
-// write this
-<?= $args['title'] ?>
+function my_enqueue_scripts() {
+  // ...
+}
 ```
 
-## 3. Semicolon usage in Template
+## 3. Group all hooks first before defining the functions
 
-No need for semicolon in short tags because it's always a one liner:
+When you open a PHP file, sometimes you wonder what the file does.
 
-```php
-// no semicolon needed be
-<?= $args['title'] ?>
-```
-
-Use semicolon for everything else. It's technically optional, but it will develop a good habit when you write PHP outside template.
+By grouping them like below, you can easily scan what this file is trying to do:
 
 ```php
-<?php if ($is_true): ?>
-  <h1>
-    <?php do_something(); ?>
-  </h1>
-<?php endif; ?>
+add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
+add_action('admin_enqueue_scripts', 'my_enqueue_admin_scripts', 100);
+add_action('enqueue_block_editor_assets', 'my_enqueue_editor_scripts', 100);
+
+function my_enqueue_scripts() {
+  // ...
+}
+
+function my_enqueue_admin_scripts() {
+  // ...
+}
+
+function my_enqueue_editor_scripts() {
+  // ...
+}
 ```
 
 ## 4. Split template code with `get_template_part()`
@@ -77,36 +89,33 @@ get_footer();
 </main>
 ```
 
-## 5. Append all custom functions in Theme with `my_`
+# Template Standard
+
+## 1. Use short tag (`<?=`) instead of echo
 
 ```php
-add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
+// instead of this
+<?php echo $args['title']; ?>
 
-function my_enqueue_scripts() {
-  // ...
-}
+// write this
+<?= $args['title'] ?>
 ```
 
-## 6. Group all hooks first before defining the functions
+## 2. Semicolon usage in Template
 
-When you open a PHP file, sometimes you wonder what the file does.
-
-By grouping them like below, you can easily scan what this file is trying to do:
+No need for semicolon in short tags because it's always a one liner:
 
 ```php
-add_action('wp_enqueue_scripts', 'my_enqueue_scripts', 50);
-add_action('admin_enqueue_scripts', 'my_enqueue_admin_scripts', 100);
-add_action('enqueue_block_editor_assets', 'my_enqueue_editor_scripts', 100);
+// no semicolon needed be
+<?= $args['title'] ?>
+```
 
-function my_enqueue_scripts() {
-  // ...
-}
+Use semicolon for everything else. It's technically optional, but it will develop a good habit when you write PHP outside template.
 
-function my_enqueue_admin_scripts() {
-  // ...
-}
-
-function my_enqueue_editor_scripts() {
-  // ...
-}
+```php
+<?php if ($is_true): ?>
+  <h1>
+    <?php do_something(); ?>
+  </h1>
+<?php endif; ?>
 ```
