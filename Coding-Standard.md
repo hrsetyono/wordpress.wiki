@@ -1,9 +1,9 @@
 This is [PixelStudio.id](https://pixelstudio.id) coding standard for WordPress project.
 
-TABLE OF CONTENTS
+**TABLE OF CONTENTS**
 
-- PHP Standard
-- Template Standard
+- [PHP Standard](#php-standard)
+- [Template Standard](#template-standard)
 
 # PHP Standard
 
