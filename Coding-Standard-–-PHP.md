@@ -118,9 +118,9 @@ function my_enqueue_editor_scripts() {
 
 ## 5. Split template code with `get_template_part()`
 
-Since WP 5.8, we can pass in arguments to `get_template_part()`. This is a game changer because it makes splitting Controller and View code easier.
+Since WP 5.8, we can pass in arguments to `get_template_part()`. This is a game changer because we can create an Controller and View structure.
 
-**Controller** is where you assign and process variables. **View** is where you put the HTML template.
+**Controller** is how you assign and process variables. **View** is how you render those variables.
 
 For example, we split page template like this:
 
@@ -128,7 +128,9 @@ For example, we split page template like this:
 // page.php
 
 <?php
-$args = [];
+$args = [
+  'thumbnail' => get_the_post_thumbnail_url(null, 'large'),
+];
 
 get_header();
 get_template_part('views/page', '', $args);
@@ -137,6 +139,15 @@ get_footer();
 
 ```php
 // views/page.php
+
+<?php if ($args['thumbnail']): ?>
+  <figure class="banner">
+    <img
+      src="<?= $args['thumbnail'] ?>"
+      alt="<?php the_title(); ?> Banner image"
+    >
+  </figure>
+<?php endif; ?>
 
 <main role="main">
   <h1>
