@@ -156,3 +156,33 @@ get_footer();
   <?php the_content(); ?>
 </main>
 ```
+
+## 6. Prioritize positive condition
+
+```php
+// ❌ Worse
+if (!$has_image) {
+  $image_src = get_placeholder_image();
+} else {
+  $image_src = get_image();
+}
+
+// ✅ Better
+if ($has_image) {
+  $image_src = get_image();
+} else {
+  $image_src = get_placeholder_image();
+}
+```
+
+Same thing applied if you're using ternary operator:
+
+```php
+// ❌ Worse
+$image_src = !$has_image ? get_placeholder_image() : get_image();
+
+// ✅ Better
+$image_src = $has_image ? get_image() : get_placeholder_image();
+```
+
+The decision on whether to use `if` or ternary depends on readability. If it's just a short code like above, then ternary is better.
