@@ -30,7 +30,7 @@ function do_something($param1, $param2) {
 }
 ```
 
-But still use empty space for inline array that uses square bracket (`[]`):
+But still add empty space for inline array that uses square bracket (`[]`):
 
 ```php
 // ❌ Worse
