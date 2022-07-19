@@ -30,6 +30,16 @@ function do_something($param1, $param2) {
 }
 ```
 
+But still use empty space for inline array:
+
+```php
+// ❌ Worse
+$list = ['item1', 'item2', 'item3'];
+
+// ✅ Better
+$list = [ 'item1', 'item2', 'item3' ];
+```
+
 ## 2. Use string interpolation instead of concatenating with dot
 
 ```php
@@ -44,7 +54,39 @@ $message = "Hello, my name is {$name}";
 
 As additional note, always enclose the variable with curly braces. It works without curly braces, but easier to read with one.
 
-## 3. Append all custom functions with the same name
+## 3. Split long parameters into 1 per line
+
+```php
+// ❌ Worse
+function do_something($param1, $param2 = 'default', $param3 = false) {
+
+}
+
+// ✅ Better
+function do_something(
+  $param1,
+  $param2 = 'default',
+  $param3 = false
+) {
+
+}
+```
+
+Same goes when calling a function:
+
+```php
+// ❌ Worse
+do_something('Hello world', do_shortcode($post->post_content), get_post_meta('price', $post->ID));
+
+// ✅ Better
+do_something(
+  'Hello world',
+  do_shortcode($post->post_content),
+  get_post_meta('price', $post->ID)
+);
+```
+
+## 4. Append all custom functions with the same name
 
 If it's a custom theme, use `my_`. Besides that, it should be a unique name and the same across your theme or plugin.
 
@@ -56,7 +98,7 @@ function my_enqueue_scripts() {
 }
 ```
 
-## 4. Group all hooks first before defining the functions
+## 5. Group all hooks first before defining the functions
 
 Check out the code below. You won't have any idea what this file does until you scroll all the way down:
 
@@ -116,7 +158,7 @@ function my_enqueue_editor_scripts() {
 }
 ```
 
-## 5. Split template code with `get_template_part()`
+## 6. Split template code with `get_template_part()`
 
 Since WP 5.8, we can pass in arguments to `get_template_part()`. This is a game changer because we can create a Controller and View structure.
 
@@ -157,7 +199,7 @@ get_footer();
 </main>
 ```
 
-## 6. Prioritize positive condition
+## 7. Prioritize positive condition
 
 ```php
 // ❌ Worse
