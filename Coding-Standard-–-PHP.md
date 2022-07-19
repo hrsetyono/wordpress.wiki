@@ -118,7 +118,7 @@ function my_enqueue_editor_scripts() {
 
 ## 5. Split template code with `get_template_part()`
 
-Since WP 5.8, we can pass in arguments to `get_template_part()`. This is a game changer because we can create an Controller and View structure.
+Since WP 5.8, we can pass in arguments to `get_template_part()`. This is a game changer because we can create a Controller and View structure.
 
 **Controller** is how you assign and process variables. **View** is how you render those variables.
 
