@@ -111,6 +111,53 @@ If only 2 attributes, but already long enough, split them too.
 </p>
 ```
 
+## 6. Deconstruct the `$args` at the top of the file
+
+❌ Don't directly use the `$args` in your HTML like this:
+
+```php
+<a class="post-preview <?= $args['style'] ?>">
+  <?php if ($args['thumbnail_src']): ?>
+    <img src="<?= $args['thumbnail_src'] ?>" alt="<?= $args['title'] ?>'s thumbnail">
+  <?php endif; ?>
+  <h3>
+    <?= $args['title'] ?>
+  </h3>
+  <p>
+    <?= $args['description'] ?>
+  </p>
+</div>
+```
+
+✅ Instead, deconstruct them into a variable with the same name like this:
+
+```php
+<?php
+  $title = $args['title'] ?? '';
+  $description = $args['description'] ?? '';
+  $style = $args['style'] ?? 'is-style-default';
+  $thumbnail_src = $args['thumbnail_src'] ?? '';
+?>
+
+<a class="post-preview <?= $style ?>">
+  <?php if ($thumbnail_src): ?>
+    <img src="<?= $thumbnail_src ?>" alt="<?= $title ?>'s thumbnail">
+  <?php endif; ?>
+  <h3>
+    <?= $title ?>
+  </h3>
+  <p>
+    <?= $description ?>
+  </p>
+</div>
+```
+
+You might find this redundant, but there are 3 purposes of doing this:
+
+- Self-documenting of what arguments are needed for this template. You don't need to read the whole HTML to find out.
+- Make HTML easier to read.
+- Assign default value to avoid fatal error.
+
 ## 7. Avoid complex computation in Template
 
 This is a concept from Handlebars JS. A template should only contains HTML tags, printing variables, conditional, and loop.
@@ -208,15 +255,15 @@ In no.7, we mentioned that conditional is one of the allowed elements in Views.
 
 ```php
 <?php
-  $bg_color = $args['bg_color'] ?? '';
+  $bg_color = $args['bg_color'] ?? 'white';
+  $text_color = $args['text_color'] ?? 'black';
   $title_size = $args['title_size'] ?? 'normal';
 ?>
 
 <h1
-  class="post-title <?php if ($bg_color): ?> has-background <?php endif; ?> size-<?= $title_size ?>"
-  <?php if ($bg_color): ?>
-    style="background-color: <?= $bg_color ?>;"
-  <?php endif; ?>
+  class="post-title <?php if ($bg_color): ?> has-background <?php endif; ?> text-size-<?= $title_size ?>"
+  style="<?php if ($bg_color): ?> background-color: <?= $bg_color ?>; <?php endif; ?>
+    <?php if ($text_color): ?> color: <?= $text_color ?>;" <?php endif; ?>"
 >
   <?php the_title(); ?>
 </h1>
@@ -236,8 +283,12 @@ if ($bg_color) {
   $style .= " background-color: {$bg_color}; ";
 }
 
+if ($text_color) {
+  $style .= " color: {$text_color}; ";
+}
+
 if ($title_size) {
-  $extra_classes .= " size-{$title_size} ";
+  $extra_classes .= " text-size-{$title_size} ";
 }
 
 $args = [
