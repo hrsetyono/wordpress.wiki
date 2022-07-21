@@ -376,5 +376,3 @@ get_footer();
 <?php endif; ?>
 <?php wp_reset_postdata(); ?>
 ```
-
-> Check out the theme we developed with this workaround: [Edje Theme](https://github.com/hrsetyono/edje-wp-theme)
