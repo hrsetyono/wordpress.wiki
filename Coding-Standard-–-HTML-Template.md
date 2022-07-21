@@ -319,6 +319,8 @@ $args = [
 
 The Loop sucks. It has archaic syntax that doesn't make sense. Luckily, it's quite simple to abandon them.
 
+> Check out the theme we developed with this workaround: [Edje Theme](https://github.com/hrsetyono/edje-wp-theme)
+
 Here's how to write the posts loop:
 
 ```php
