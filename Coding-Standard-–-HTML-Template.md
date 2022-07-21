@@ -8,10 +8,10 @@ PHP 5.4+ has this feature always enabled. Unless you are trying to support PHP 5
 
 ```php
 // ❌ Worse
-<?php echo $args['title']; ?>
+<?php echo $title; ?>
 
 // ✅ Better
-<?= $args['title'] ?>
+<?= $title ?>
 ```
 
 ## 2. Always end your code with semicolon (short tag is optional)
@@ -41,12 +41,12 @@ A special case is for short tags. Short tags are always a one-liner and we don't
 ```php
 // ✅ Fine
 <p>
-  <?= $args['description']; ?>
+  <?= $description; ?>
 </p>
 
 // ✅ Better
 <p>
-  <?= $args['description'] ?>
+  <?= $description ?>
 </p>
 ```
 
@@ -100,31 +100,34 @@ If only 2 attributes, but already long enough, split them too.
 ```php
 // ❌ Worse
 <h1><?php the_title(); ?></h1>
-<p><?= $args['description'] ?></p>
+<p><?= $description ?></p>
 
 // ✅ Better
 <h1>
   <?php the_title(); ?>
 </h1>
 <p>
-  <?= $args['description'] ?>
+  <?= $description ?>
 </p>
 ```
 
-## 6. Avoid complex computation in Template
+## 7. Avoid complex computation in Template
 
 This is a concept from Handlebars JS. A template should only contains HTML tags, printing variables, conditional, and loop.
 
-Any computation should be done inside the Controller (`/page.php`, `/index.php`, etc).
+Any computation should be done inside the Controller.
 
 ❌ Here's a worse example:
 
 ```php
 // views/products.php
+<?php
+  $products = $args['products'] ?? [];
+?>
 
 <h2>Discounted Products</h2>
 <ul class="products">
-  <?php foreach ($args['products'] as $p): ?>
+  <?php foreach ($products as $p): ?>
     <?php
       $price = (int) get_post_meta($p->ID, 'price', true);
       $discount_percent = (int) get_post_meta($p->ID, 'discount', true);
@@ -145,7 +148,7 @@ Any computation should be done inside the Controller (`/page.php`, `/index.php`,
 </ul>
 ```
 
-Noticed the computational block after foreach? That is not ideal because we're mixing Controller and View.
+Noticed the variable assignment block after foreach? That is not ideal because we're mixing Controller and View.
 
 ✅ Below is the better way:
 
@@ -171,14 +174,17 @@ get_template_part('views/products', '', $args);
 get_footer();
 ```
 
-✅ Now we simply echo the price:
+✅ Now we simply echo the price and discount:
 
 ```php
 // views/products.php
+<?php
+  $products = $args['products'] ?? [];
+?>
 
 <h2>Discounted Products</h2>
 <ul class="products">
-  <?php foreach ($args['products'] as $p): ?>
+  <?php foreach ($products as $p): ?>
     <li>
       <h3>
         <?= $p->post_title ?>
@@ -194,17 +200,22 @@ get_footer();
 </ul>
 ```
 
-## 7. Avoid messy HTML attribute
+## 8. Avoid messy HTML attribute
 
-In no.6, we mentioned that conditional is one of the allowed elements in Views.
+In no.7, we mentioned that conditional is one of the allowed elements in Views.
 
 ❌ But that doesn't mean we should let a messy code like this to pass through:
 
 ```php
+<?php
+  $bg_color = $args['bg_color'] ?? '';
+  $title_size = $args['title_size'] ?? 'normal';
+?>
+
 <h1
-  class="post-title <?php if ($args['bg_color']): ?> has-background <?php endif; ?> size-<?= $args['title_size']; ?>"
-  <?php if ($args['bg_color']): ?>
-    style="background-color: <?= $args['bg_color'] ?>;"
+  class="post-title <?php if ($bg_color): ?> has-background <?php endif; ?> size-<?= $title_size ?>"
+  <?php if ($bg_color): ?>
+    style="background-color: <?= $bg_color ?>;"
   <?php endif; ?>
 >
   <?php the_title(); ?>
@@ -217,17 +228,22 @@ In no.6, we mentioned that conditional is one of the allowed elements in Views.
 // controller
 ...
 
-$args['extra_classes'] = '';
-$args['style'] = '';
+$extra_classes = '';
+$style = '';
 
-if ($args['bg_color']) {
-  $args['extra_classes'] .= ' has-background ';
-  $args['style'] .= " background-color: {$args['bg_color']}; ";
+if ($bg_color) {
+  $extra_classes .= ' has-background ';
+  $style .= " background-color: {$bg_color}; ";
 }
 
-if ($args['title_size']) {
-  $args['extra_classes'] = "size-{$args['title_size']}";
+if ($title_size) {
+  $extra_classes .= " size-{$title_size} ";
 }
+
+$args = [
+  'extra_classes' => $extra_classes,
+  'style' => $style,
+];
 
 ...
 ```
@@ -235,9 +251,14 @@ if ($args['title_size']) {
 ```php
 // view
 
+<?php
+  $extra_classes = $args['extra_classes'] ?? '';
+  $style = $args['style'] ?? '';
+?>
+
 <h1
-  class="post-title <?= $args['extra_classes'] ?>"
-  style="<?= $args['style'] ?>"
+  class="post-title <?= $extra_classes ?>"
+  style="<?= $style ?>"
 >
   <?php the_title(); ?>
 </h1>
