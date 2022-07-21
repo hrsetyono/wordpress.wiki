@@ -314,3 +314,65 @@ $args = [
   <?php the_title(); ?>
 </h1>
 ```
+
+## 9. Abandon WordPress Loop
+
+The Loop sucks. It has archaic syntax that doesn't make sense. Luckily, it's quite simple to abandon them.
+
+Here's how to write the posts loop:
+
+```php
+// index.php
+global $wp_query;
+
+$args = [
+  'posts' => $wp_query->get_posts(),
+];
+
+
+get_header();
+get_template_part('views/index', '', $args);
+get_footer();
+```
+
+```php
+// views/index.php
+<?php
+  $posts = $args['posts'] ?? [];
+?>
+
+<?php if (count($posts) > 0): ?>
+  <ul class="wp-block-latest-posts is-grid columns-3">
+  <?php foreach ($posts as $post): ?>
+    <?php setup_postdata($post); ?>
+
+    <li>
+      <?php if (has_post_thumbnail()): ?>
+        <div class="wp-block-latest-posts__featured-image">
+          <a href="<?php the_permalink(); ?>">
+            <?php the_post_thumbnail('medium'); ?>
+          </a>
+        </div>
+      <?php endif; ?>
+    </li>
+
+    <a href="<?php the_permalink(); ?>">
+      <?php the_title(); ?>
+    </a>
+
+    <div class="wp-block-latest-posts__post-excerpt">
+      <?php the_excerpt(); ?>
+    </div>
+  <?php endforeach; ?>
+  </ul>
+
+<?php else: ?>
+  <h2>Posts not found</h2>
+  <p>
+    Sorry, there are no posts that fit this category.
+  </p>
+<?php endif; ?>
+<?php wp_reset_postdata(); ?>
+```
+
+> Check out the theme we developed with this workaround: [Edje Theme](https://github.com/hrsetyono/edje-wp-theme)
