@@ -269,7 +269,7 @@ In no.7, we mentioned that conditional is one of the allowed elements in Views.
 </h1>
 ```
 
-✅ The best way is to split it into Controller like we did in no.6
+✅ The best way is to split it into Controller like we did in no.7
 
 ```php
 // controller
