@@ -336,7 +336,7 @@ The Loop sucks. It has archaic syntax that doesn't make sense. Luckily, it's qui
 
 > Check out the theme we developed with this workaround: [Edje Theme](https://github.com/hrsetyono/edje-wp-theme)
 
-Here's how to write the posts loop:
+### ✅ POSTS LOOP
 
 ```php
 // index.php
@@ -390,4 +390,43 @@ get_footer();
   </p>
 <?php endif; ?>
 <?php wp_reset_postdata(); ?>
+```
+
+## ✅ SINGLE POST LOOP
+
+```php
+// single.php
+
+$args = [];
+
+get_header();
+get_template_part('views/single', $post->post_type, $args);
+get_footer();
+```
+
+```php
+// views/single.php
+
+<?php the_post(); ?>
+
+<main role="main">
+  <header class="post-header">
+    <h1>
+      <?php the_title(); ?>
+    </h1>
+    <span>
+      By <?php the_author(); ?>
+    </span>
+    <time class="meta-date">
+      <?= get_the_date() ?>
+    </time>
+  </header>
+  
+  <?php the_content(); ?>
+
+  <nav class="post-nav">
+    <?php previous_post_link(); ?>
+    <?php next_post_link(); ?>
+  </nav>
+</main>
 ```
