@@ -111,7 +111,7 @@ If only 2 attributes, but already long enough, split them too.
 </p>
 ```
 
-## 6. Deconstruct the `$args` at the top of the file
+## 6. Destructure the `$args` at the top of the file
 
 ❌ Don't directly use the `$args` in your HTML like this:
 
@@ -129,7 +129,7 @@ If only 2 attributes, but already long enough, split them too.
 </div>
 ```
 
-✅ Instead, deconstruct them into a variable with the same name like this:
+✅ Instead, destructure them into a variable with the same name like this:
 
 ```php
 <?php
@@ -157,6 +157,21 @@ You might find this redundant, but there are 3 purposes of doing this:
 - Self-documenting of what arguments are needed for this template. You don't need to read the whole HTML to find out.
 - Make HTML easier to read.
 - Assign default value to avoid fatal error.
+
+❌ Also, we're not using the PHP 7.1 native destructuring because it doesn't allow us to set default value.
+
+```php
+<?php
+  [
+    'title' => $title,
+    'description' => $description,
+    'style' => $style,
+    'thumbnail_src' => $thumbnail_src,
+  ] = $args;
+?>
+
+...
+```
 
 ## 7. Avoid complex computation in Template
 
