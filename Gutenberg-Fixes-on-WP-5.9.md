@@ -1,7 +1,8 @@
 WordPress 5.9 introduced many breaking changes into Gutenberg, such as:
 
-- **New Gallery markup** - The new one is better, but older theme doesn't support it
-- **New Group markup** - The useful inner container is removed for unknown reason
+- **New Gallery markup** - The new one is better, but older theme doesn't support it.
+- **Missing Inner Container in Group?** - The useful inner container is removed for unknown reason.
+- **Missing Alignment class in Buttons?** - The `is-content-justification-xx` class is missing from Buttons block.
 - **Inspector getting more complex** - Now there are options to change padding, margin, and border in Group block. Although I can see this being useful, I don't want my client to have more options to mess up the layout even further.
 - **Huge CSS on Head?** - Those CSS are written directly into Head, so it can't be cached properly.
 - **Extra wrapper on blocks?** - Some blocks like Group and Buttons has this `wp-container-xx` class. The styling for those are inside Head too, which is bad. Moreover, this makes the CSS DevTools looks dirty.
@@ -31,6 +32,36 @@ function my_add_group_inner_container($content, $block) {
     '$1<div class="wp-block-group__inner-container">$2</div>$3',
     $content,
   );
+  return $content;
+}
+```
+
+## Re-add Alignment class in Buttons
+
+```php
+add_filter('render_block_core/buttons', 'my_add_buttons_alignment', 5, 2);
+
+/**
+ * Add back the missing Buttons alignment class from WP 5.9
+ * 
+ * @filter render_block_core/buttons
+ */
+function my_add_buttons_alignment($content, $block) {
+  // Abort if still the old buttons
+  if (strpos($content, 'is-content-justification-')) { return $content; }
+
+  $justify = isset($block['attrs']['layout']['justifyContent'])
+    ? $block['attrs']['layout']['justifyContent']
+    : false;
+
+  if ($justify) {
+    $content = preg_replace(
+      '/class="wp-block-buttons/',
+      "$0 is-content-justification-{$justify} ",
+      $content
+    );
+  }
+
   return $content;
 }
 ```
