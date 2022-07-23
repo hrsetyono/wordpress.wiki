@@ -99,3 +99,22 @@ wp.hooks.addFilter('blocks.registerBlockType', 'my/change_default_settings', (se
   return settings;
 });
 ```
+
+## Remove the Gutenberg CSS in Head
+
+```php
+add_action('wp_enqueue_scripts', 'my_enqueue_assets', 99);
+
+function my_enqueue_assets() {
+  wp_dequeue_style('global-styles');
+}
+```
+
+## Remove `wp-container` Wrapper Class
+
+```php
+if (!is_admin()) {
+  remove_filter('render_block', 'wp_render_layout_support_flag', 10, 2);
+  remove_filter('render_block', 'gutenberg_render_layout_support_flag', 10, 2);
+}
+```
