@@ -20,7 +20,23 @@ But how do you install it if you can't access the wp-admin?
 
 ## Case #2 - Wrong HTAccess
 
-The one suggested by WordPress might not work. Try this one instead: https://gist.github.com/JustThomas/141ebe0764d43188d4f2
+The one suggested by WordPress might not work. Try this one instead:
+
+```
+RewriteEngine On
+RewriteBase /
+RewriteRule ^index\.php$ - [L]
+
+# add a trailing slash to /wp-admin
+RewriteRule ^([_0-9a-zA-Z-]+/)?wp-admin$ $1wp-admin/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^([_0-9a-zA-Z-]+/)?(wp-(content|admin|includes).*) $2 [L]
+RewriteRule ^([_0-9a-zA-Z-]+/)?(.*\.php)$ $2 [L]
+RewriteRule . index.php [L]
+```
 
 ## Case #3 - Stuck Cookies
 
